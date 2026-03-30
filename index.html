@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ynov Strasbourg - Évacuation d'Urgence</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Impact&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Three.js (CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <!-- Alarm Audio -->
+    <audio id="alarm-sound" loop>
+        <source src="https://assets.mixkit.co/active_storage/sfx/995/995-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="app">
+        <!-- PAGE 1 — L'EFFONDREMENT -->
+        <section id="page-1" class="page active">
+            <div id="canvas-container"></div>
+            <div id="overlay-text" class="overlay-container">
+                <p id="dramatic-text"></p>
+                <button id="btn-to-page2" class="pulse-red hidden">Que faites-vous ?</button>
+            </div>
+            
+            <!-- Click to start overlay (needed for modern browsers audio policy) -->
+            <div id="start-overlay">
+                <button id="btn-start" class="action-btn pulse-red">DÉMARRER LA SIMULATION</button>
+            </div>
+        </section>
+
+        <!-- PAGE 2 — LE CHOIX -->
+        <section id="page-2" class="page hidden smoke-bg flashing-red">
+            <div class="smoke-layer"></div>
+            <div class="content flex-column">
+                <h1 class="urgent-title">Vous devez agir maintenant.<br>Que choisissez-vous ?</h1>
+                <div class="cards-container">
+                    
+                    <div class="choice-card" data-choice="A">
+                        <div class="card-icon"><i class="fa-solid fa-stairs fa-3x"></i></div>
+                        <h2>Prendre l'escalier principal</h2>
+                        <p>C'est le chemin que vous connaissez</p>
+                    </div>
+                    
+                    <div class="choice-card" data-choice="B">
+                        <div class="card-icon"><i class="fa-solid fa-person-running fa-3x"></i></div>
+                        <h2>Longer le couloir nord vers la sortie de secours</h2>
+                        <p>Plus long mais peut-être plus sûr</p>
+                    </div>
+                    
+                    <div class="choice-card" data-choice="C">
+                        <div class="card-icon"><i class="fa-solid fa-person-shelter fa-3x"></i></div>
+                        <h2>Attendre les secours dans la salle de classe</h2>
+                        <p>Rester à l'abri semble plus sûr</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3 — LES CONSÉQUENCES -->
+        <section id="page-3" class="page hidden">
+            <!-- Background overlay for pulsing colors -->
+            <div id="consequence-bg" class="consequence-bg"></div>
+            <div class="content flex-column z-index-content" id="consequence-content">
+                <h1 id="consequence-title" class="urgent-title consequence-title"></h1>
+                <p id="consequence-text" class="dramatic-paragraph"></p>
+                <div class="explanation-box hidden" id="consequence-explanation-box">
+                    <p id="consequence-explanation"></p>
+                </div>
+                <!-- Mini plan for Choice B -->
+                <div id="mini-plan-container" class="hidden"></div>
+                
+                <button id="btn-consequence-action" class="action-btn pulse-red mt-2 hidden"></button>
+            </div>
+        </section>
+
+        <!-- PAGE 4 — LE PLAN RÉNOVÉ -->
+        <section id="page-4" class="page hidden bg-dark">
+            <div class="content flex-column">
+                <h1 class="plan-title">Ce que le campus a mis en place pour vous protéger</h1>
+                <h2 class="plan-subtitle">Plan d'évacuation rénové — Campus Ynov Strasbourg</h2>
+                
+                <div class="plan-wrapper">
+                    <canvas id="campus-plan" width="900" height="500"></canvas>
+                    <div class="plan-legend">
+                        <div class="legend-item"><span class="color-box bg-red-hatch"></span>Zone effondrée</div>
+                        <div class="legend-item"><span class="color-box bg-green"></span>Nouvelles issues</div>
+                        <div class="legend-item"><span class="color-box line-green"></span>Cheminements alternatifs</div>
+                        <div class="legend-item"><span class="color-box bg-white"></span>Point de rassemblement</div>
+                        <div class="legend-item"><i class="fa-solid fa-ban text-red"></i>Zone dangereuse</div>
+                        <div class="legend-item"><i class="fa-solid fa-satellite-dish text-white"></i>Capteurs de fumée</div>
+                    </div>
+                </div>
+                
+                <p class="plan-note"><i>Note : Ce plan sera remplacé par le plan officiel réalisé par l'équipe Architecture d'intérieur</i></p>
+                <button id="btn-restart" class="action-btn mt-2 pulse-white">Recommencer</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts: Loaded in logical order -->
+    <script src="main.js"></script>
+    <script src="scene3d.js"></script>
+    <script src="choices.js"></script>
+    <script src="plan.js"></script>
+</body>
+</html>
